@@ -2841,28 +2841,30 @@ the messages for the relevant output."
   :hook (emacs-lisp-mode . (lambda ()
                              (setq-local show-paren-style 'expression))))
 
+;; Awesome structural navigation/editing
 (use-package lispy
+  :hook emacs-lisp-mode
   :general
-  (:keymaps 'lispy-mode-map
-   :states '(motion insert emacs)
-   :prefix "C-c"
-   "f" 'lispy-ace-paren
-   "h" 'lispy-left
-   "l" 'lispy-right)
-  :config
-  ;; Disable lispy default keybind M-J -> lispy-join,
-  ;; because conflicts with my window-resizing keybinds
-  ;; (M-H,M-J,M-K,M-L).
-  (general-def
-   :keymaps 'lispy-mode-map
-   :states '(motion normal emacs)
-   "M-J" nil)
-  ;; Add some custom lispy key bindings, beyond the
-  ;; ones provided by evil-collection in
-  ;; ~/.emacs.d/elpa/evil-collection-20210401.1012/modes/lispy/evil-collection-lispy.el
-  (let ((map evil-collection-lispy-mode-map-special))
-    (lispy-define-key map "M-(" 'lispy-wrap-round))
-  :hook emacs-lisp-mode)
+  (:states '(motion normal insert emacs)
+           :keymaps 'emacs-lisp-mode-map
+           "C-M-." #'lispy-slurp
+           "C-M-d" #'lispy-different
+           "C-M-h" #'lispy-left
+           "C-M-j" #'lispy-down
+           "C-M-k" #'lispy-up
+           "C-M-l" #'lispy-flow
+           "C-M-r" #'lispy-raise
+           "C-M-R" #'lispy-raise-some
+           "C-M-s" #'lispy-move-down
+           "C-M-w" #'lispy-move-up
+           "C-M-9" (lambda ()
+                     (interactive)
+                     (call-interactively #'lispy-wrap-round)
+                     (evil-insert-state))
+           "C-M-0" (lambda ()
+                     (interactive)
+                     (let (lispy-insert-space-after-wrap)
+                       (funcall #'lispy-wrap-round 1)))))
 
 ;; Fold/unfold lisp expressions using the TAB key
 (use-package hideshow-org
