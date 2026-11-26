@@ -134,6 +134,29 @@
                symbol))
 
 ;;----------------------------------------
+;; edit-indirect
+;;
+;; Edit region of file in an separate buffer, like you can do with
+;; `org-mode' code blocks, but with any region and in any type of
+;; file.
+;;
+;; Reminder: Add a `;; -*- emacs-lisp -*-` heading line or similar to
+;; tell `edit-indirect-region` which major-mode to use in the
+;; temporary buffer.
+;;
+;; Reminder: I added this when I was writing the bash test/profiling
+;; scripts for my "tree-guide.el" project. Those scripts embed Elisp
+;; code via bash heredoc strings, and I wanted to be able to edit the
+;; Elisp code in a proper for `emacs-lisp-mode' buffer. It's possible
+;; to accomplish the same thing by narrowing and manually changing the
+;; major mode, but it's pretty tedious in
+;; practice. `edit-indirect-region' is much smoother.
+;;----------------------------------------
+
+(use-package edit-indirect
+  :load-path "~/.emacs.d/site-lisp/edit-indirect/")
+
+;;----------------------------------------
 ;; savehist-mode
 ;;----------------------------------------
 
