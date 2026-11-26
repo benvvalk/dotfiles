@@ -124,6 +124,16 @@
 (require 'use-package)
 
 ;;----------------------------------------
+;; utility functions
+;;----------------------------------------
+
+(defun benv/clear-advice (symbol)
+  "Remove all advice currently attached to SYMBOL."
+  (advice-mapc (lambda (fn _props)
+                 (advice-remove symbol fn))
+               symbol))
+
+;;----------------------------------------
 ;; savehist-mode
 ;;----------------------------------------
 
