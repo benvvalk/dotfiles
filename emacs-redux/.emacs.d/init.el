@@ -2859,6 +2859,23 @@ the messages for the relevant output."
            :keymaps 'emacs-lisp-mode-map
            "TAB" #'benv/hs-toggle-hiding))
 
+;; Reminder: The original reason I set up `flycheck-mode' (and
+;; `flycheck-package' below) was to help prepare my "tree-guide.el"
+;; project for MELPA submission.
+(use-package flycheck
+  ;; Only enable `flycheck-mode' in my "tree-guide.el" file.  In most
+  ;; other cases, I'm just writing quick/ad-hoc Elisp code for my own
+  ;; use, and the warnings are pretty useless.
+  :hook (find-file-hook . (lambda ()
+                            (when (string=
+                                   (file-name-nondirectory (buffer-file-name))
+                                   "tree-guide.el")
+                              (flycheck-mode)))))
+
+(use-package flycheck-package
+  :config
+  (flycheck-package-setup))
+
 ;;----------------------------------------
 ;; ledger-mode
 ;;----------------------------------------
