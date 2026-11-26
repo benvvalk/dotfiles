@@ -2846,13 +2846,18 @@ the messages for the relevant output."
 (use-package hideshow-org
   :ensure t
   :config
-  ;; Bugfix: Don't move the cursor when folding/unfolding!
-  (advice-add #'hs-toggle-hiding
-              :around
-              (lambda (orig-fun)
+
+  (defun benv/hs-toggle-hiding ()
+    "Wrapper around `hs-toggle-hiding' to prevent cursor movement."
+    (interactive)
                 (save-excursion
-                  (funcall orig-fun))))
-  :hook (emacs-lisp-mode . hs-org/minor-mode))
+      (hs-toggle-hiding)))
+
+  :hook (emacs-lisp-mode . hs-org/minor-mode)
+  :general
+  (:states '(motion normal)
+           :keymaps 'emacs-lisp-mode-map
+           "TAB" #'benv/hs-toggle-hiding))
 
 ;;----------------------------------------
 ;; ledger-mode
