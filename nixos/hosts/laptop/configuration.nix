@@ -83,7 +83,10 @@
   };
 
   services.xserver.displayManager.sessionCommands = ''
-    # fix slow default mouse cursor speed
+    # Fix slow default mouse cursor speed.
+    # Note: I have seen the xinput ID for the touchpad change between
+    # reboots, so I need to grep the output from `xinput list` to
+    # determine the correct ID.
     touchpad_id=$(xinput list | grep -i touchpad | head -1 | perl -nle 'print $1 if /id=(\d+)/')
     xinput set-prop $touchpad_id "libinput Accel Speed" 0.5
   '';
