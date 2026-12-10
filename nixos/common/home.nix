@@ -45,6 +45,7 @@
             killall # kill processes by name
             libreoffice # FOSS alternative to Microsoft Office suite (Word, Excel, etc.)
             marktext # Markdown editor
+            moonlight-qt # remote desktop client for Sunshine game streaming server
             nautilus # GNOME file manager
             nodejs-slim # for tree-sitter, for elisp-tred development
             (pass.withExtensions (exts: [exts.pass-otp])) # copied from: https://b2g.h11e.de/2024/07/pass-ext/
