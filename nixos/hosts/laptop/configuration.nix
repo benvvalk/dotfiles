@@ -37,9 +37,44 @@
   services.displayManager.gdm.enable = true;
   services.desktopManager.gnome.enable = true;
 
-  # Enable X11 server (for EXWM)
-  services.xserver.enable = true;
-  services.xserver.dpi = 209;
+  # Enable and configure X11 server (for EXWM)
+  services.xserver = {
+    enable = true;
+    dpi = 209;
+    upscaleDefaultCursor = true;
+  };
+
+  #---------------------------------------------------------
+  # Hardware graphics acceleration
+  #
+  # Note: My CPU model is Intel i5-1135G7 @ 2.40GHz with "Iris Xe"
+  # integrated GPU.
+  #
+  # I copied these settings from:
+  # from https://wiki.nixos.org/wiki/Intel_Graphics
+  #---------------------------------------------------------
+
+  services.xserver.videoDrivers = [ "modesetting" ];
+
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [
+      # Required for modern Intel GPUs (Xe iGPU and ARC)
+      intel-media-driver     # VA-API (iHD) userspace
+      vpl-gpu-rt             # oneVPL (QSV) runtime
+
+      # Optional (compute / tooling):
+      intel-compute-runtime  # OpenCL (NEO) + Level Zero for Arc/Xe
+      # NOTE: 'intel-ocl' also exists as a legacy package; not recommended for Arc/Xe.
+      # libvdpau-va-gl       # Only if you must run VDPAU-only apps
+    ];
+  };
+
+  environment.sessionVariables = {
+    LIBVA_DRIVER_NAME = "iHD";     # Prefer the modern iHD backend
+    # VDPAU_DRIVER = "va_gl";      # Only if using libvdpau-va-gl
+  };
+
 
   # Configure keymap in X11
   services.xserver.xkb = {
