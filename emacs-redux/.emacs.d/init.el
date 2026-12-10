@@ -1466,10 +1466,9 @@ create it by splitting the current window."
      "n ." 'org-roam-find-file
      "r f" 'org-roam-find-file
      "r g" 'benv/grep-notes)
-    (:states
-     '(motion normal insert emacs)
-     "s-n" 'org-roam-find-file
-     "C-c r i" 'org-roam-insert)
+    :bind
+    ("s-n"     . org-roam-find-file)
+    ("C-c r i" . org-roam-insert)
     :config
     (setq org-roam-directory "~/Sync/notes")
     (org-roam-mode)))
@@ -1874,9 +1873,8 @@ returns exit status 1, for reasons I don't understand.
    "g s" 'magit-status
    "g l" 'benv/magit-log-head
    "g L" 'magit-log-all)
-  (:states
-   '(motion insert emacs)
-   "s-m" 'magit-status)
+  :bind
+  ("s-m" . magit-status)
   :config
   (defun benv/magit-log-head ()
     (interactive)
@@ -1967,8 +1965,8 @@ Determine the correct Unity executable for the project by using `unity-which`."
            "p g s" 'benv/projectile-magit-status
            "p g l" 'benv/projectile-magit-log-current
            "p g L" 'benv/projectile-magit-log-all)
-  (:states '(motion insert emacs)
-           "s-M" 'benv/projectile-magit-status))
+  :bind
+  ("s-M" . benv/projectile-magit-status))
 
 ;;----------------------------------------
 ;; winner
@@ -2108,20 +2106,14 @@ will change the focus to the target window."
 ;; See https://www.emacswiki.org/emacs/SwitchingBuffers#toc5
 ;; for further info.
 
-(defun benv/switch-to-previous-buffer ()
-  "Switch to most recent non-visible buffer."
-  (interactive)
-  (switch-to-buffer nil))
-
-(general-def
-  :states '(motion insert emacs)
-  :prefix benv/evil-leader-key
-  :non-normal-prefix benv/evil-insert-mode-leader-key
-  "TAB" 'benv/switch-to-previous-buffer)
-
-(general-def
-  :states '(motion normal insert emacs)
-  "s-<tab>" 'benv/switch-to-previous-buffer)
+(use-package emacs
+  :config
+  (defun benv/switch-to-previous-buffer ()
+    "Switch to most recent non-visible buffer."
+    (interactive)
+    (switch-to-buffer nil))
+  :bind
+  ("s-<tab>" . benv/switch-to-previous-buffer))
 
 ;;----------------------------------------
 ;; javascript
@@ -2874,11 +2866,10 @@ was slow to shutdown."
    "x h J" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'down))
    "x h K" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'up))
    "x h L" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'right)))
-  (:states
-   '(motion normal insert emacs)
-   "s-r" #'benv/shelldon-from-history
-   "s-R" #'benv/shelldon-from-history-no-output
-   "s-x" #'shelldon)
+  :bind
+  ("s-r"   . benv/shelldon-from-history)
+  ("s-S-r" . benv/shelldon-from-history-no-output)
+  ("s-x"   . shelldon)
   :init
   (evil-set-initial-state 'shell-mode 'normal))
 
