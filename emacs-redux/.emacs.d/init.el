@@ -573,7 +573,6 @@ and echo it in the minibuffer."
 ;; in evil/vim.
 (general-def
   :states '(motion normal insert emacs)
-  "M-q" 'quit-window
   "<next>" 'evil-scroll-down
   "<prior>" 'evil-scroll-up)
 
@@ -710,7 +709,7 @@ some confusion for a while.")
   ;; I find it very distracting.
   (consult-customize consult-buffer :preview-key "M-.")
   :bind
-  ("s-b" . consult-buffer)
+  (("s-b" . consult-buffer))
   :general
   (:states
    '(motion insert emacs)
@@ -1040,24 +1039,25 @@ window."
            "y f" 'benv/yank-filename
            "y d" 'benv/yank-directory)
   :bind
-  ("M-J" . benv/enlarge-window)
-  ("M-K" . benv/shrink-window)
-  ("M-H" . benv/shrink-window-horizontally)
-  ("M-L" . benv/enlarge-window-horizontally)
-  ("s-j" . evil-window-left)
-  ("s-k" . evil-window-down)
-  ("s-l" . evil-window-up)
-  ("s-;" . evil-window-right)
-  ("s-J" . windmove-swap-states-left)
-  ("s-K" . windmove-swap-states-down)
-  ("s-L" . windmove-swap-states-up)
-  ("s-:" . windmove-swap-states-right)
-  ("s-u" . winner-undo)
-  ("s-U" . winner-redo)
-  ("s-d" . delete-window)
-  ("s-o" . delete-other-windows)
-  ("s-v" . evil-window-vsplit)
-  ("s-s" . evil-window-split))
+  (("M-q" . quit-window)
+   ("M-J" . benv/enlarge-window)
+   ("M-K" . benv/shrink-window)
+   ("M-H" . benv/shrink-window-horizontally)
+   ("M-L" . benv/enlarge-window-horizontally)
+   ("s-j" . evil-window-left)
+   ("s-k" . evil-window-down)
+   ("s-l" . evil-window-up)
+   ("s-;" . evil-window-right)
+   ("s-J" . windmove-swap-states-left)
+   ("s-K" . windmove-swap-states-down)
+   ("s-L" . windmove-swap-states-up)
+   ("s-:" . windmove-swap-states-right)
+   ("s-u" . winner-undo)
+   ("s-U" . winner-redo)
+   ("s-d" . delete-window)
+   ("s-o" . delete-other-windows)
+   ("s-v" . evil-window-vsplit)
+   ("s-s" . evil-window-split)))
 
 (use-package general
   :ensure t
@@ -1191,7 +1191,7 @@ file."
    "C-RET" 'compile-goto-error)
 
   :bind
-  ("s-c" . project-compile))
+  (("s-c" . project-compile)))
 
 ;;----------------------------------------
 ;; ediff
@@ -1466,10 +1466,9 @@ create it by splitting the current window."
      "n ." 'org-roam-find-file
      "r f" 'org-roam-find-file
      "r g" 'benv/grep-notes)
-    (:states
-     '(motion normal insert emacs)
-     "s-n" 'org-roam-find-file
-     "C-c r i" 'org-roam-insert)
+    :bind
+    (("s-n"     . org-roam-find-file)
+     ("C-c r i" . org-roam-insert))
     :config
     (setq org-roam-directory "~/Sync/notes")
     (org-roam-mode)))
@@ -1874,9 +1873,8 @@ returns exit status 1, for reasons I don't understand.
    "g s" 'magit-status
    "g l" 'benv/magit-log-head
    "g L" 'magit-log-all)
-  (:states
-   '(motion insert emacs)
-   "s-m" 'magit-status)
+  :bind
+  (("s-m" . magit-status))
   :config
   (defun benv/magit-log-head ()
     (interactive)
@@ -1967,8 +1965,8 @@ Determine the correct Unity executable for the project by using `unity-which`."
            "p g s" 'benv/projectile-magit-status
            "p g l" 'benv/projectile-magit-log-current
            "p g L" 'benv/projectile-magit-log-all)
-  (:states '(motion insert emacs)
-           "s-M" 'benv/projectile-magit-status))
+  :bind
+  (("s-M" . benv/projectile-magit-status)))
 
 ;;----------------------------------------
 ;; winner
@@ -2108,20 +2106,14 @@ will change the focus to the target window."
 ;; See https://www.emacswiki.org/emacs/SwitchingBuffers#toc5
 ;; for further info.
 
-(defun benv/switch-to-previous-buffer ()
-  "Switch to most recent non-visible buffer."
-  (interactive)
-  (switch-to-buffer nil))
-
-(general-def
-  :states '(motion insert emacs)
-  :prefix benv/evil-leader-key
-  :non-normal-prefix benv/evil-insert-mode-leader-key
-  "TAB" 'benv/switch-to-previous-buffer)
-
-(general-def
-  :states '(motion normal insert emacs)
-  "s-<tab>" 'benv/switch-to-previous-buffer)
+(use-package emacs
+  :config
+  (defun benv/switch-to-previous-buffer ()
+    "Switch to most recent non-visible buffer."
+    (interactive)
+    (switch-to-buffer nil))
+  :bind
+  (("s-<tab>" . benv/switch-to-previous-buffer)))
 
 ;;----------------------------------------
 ;; javascript
@@ -2635,7 +2627,7 @@ display a buffer with the STDOUT/STDERR from the command."
    '(motion normal insert emacs)
    "M-:" #'benv/eval-expression-from-history)
   :bind
-  ("M-!" . benv/shell-command-from-history)
+  (("M-!" . benv/shell-command-from-history))
   :config
   (set-exec-path-from-shell-path))
 
@@ -2874,11 +2866,10 @@ was slow to shutdown."
    "x h J" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'down))
    "x h K" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'up))
    "x h L" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'right)))
-  (:states
-   '(motion normal insert emacs)
-   "s-r" #'benv/shelldon-from-history
-   "s-R" #'benv/shelldon-from-history-no-output
-   "s-x" #'shelldon)
+  :bind
+  (("s-r"   . benv/shelldon-from-history)
+   ("s-R" . benv/shelldon-from-history-no-output)
+   ("s-x"   . shelldon))
   :init
   (evil-set-initial-state 'shell-mode 'normal))
 
@@ -3408,8 +3399,8 @@ for QUERY."
 
 (use-package profiler
   :bind
-  ("s-p" . profiler-start)
-  ("s-P" . profiler-stop))
+  (("s-p" . profiler-start)
+   ("s-P" . profiler-stop)))
 
 ;;----------------------------------------
 ;; EXWM
