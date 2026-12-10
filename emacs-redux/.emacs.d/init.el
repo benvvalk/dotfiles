@@ -424,9 +424,9 @@
   :general
   ;; use the keybinds for zoom in/out as web browsers
   (:states '(motion insert emacs)
-   "C-=" 'text-scale-adjust
-   "C-+" 'text-scale-adjust
-   "C--" 'text-scale-adjust))
+   "C-=" 'global-text-scale-adjust
+   "C-+" 'global-text-scale-adjust
+   "C--" 'global-text-scale-adjust))
 
 ;;----------------------------------------
 ;; file management and paths
