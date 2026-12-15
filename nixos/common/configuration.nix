@@ -95,7 +95,7 @@
           # affect the behaviour of `gnome-keyring-daemon`).
           manage = "window";
           start = ''
-            emacs --maximized --debug-init;
+            emacs --maximized --debug-init
             waitPID=$!
          '';
         }
