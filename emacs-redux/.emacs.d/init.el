@@ -2416,6 +2416,23 @@ Source: https://www.emacswiki.org/emacs/ExecPath"
       (setenv "PATH" path-from-shell)
       (setq exec-path (split-string path-from-shell path-separator))))
 
+  (defun benv/eval-expression-from-history ()
+    "Select a command from shell command history and use it prefill a shelldon prompt."
+    (interactive)
+    (let* ((benv/vertico-truncate-lines nil)
+           (vertico-sort-function nil)
+           (command (completing-read "Eval: " read-expression-history)))
+      ;; Call `eval-expression' interactively, then insert the selected command
+      (minibuffer-with-setup-hook
+          (lambda ()
+            ;; Enable lispy mode
+            (lispy-mode)
+            ;; This function runs when the minibuffer is set up
+            (insert command)
+            ;; Move cursor to end of inserted text
+            (goto-char (point-max)))
+        (call-interactively #'eval-expression))))
+
   (defun benv/shell-command-history ()
     "Search shell-command-history and insert
 result into current buffer (e.g. minibuffer)."
@@ -2536,6 +2553,8 @@ display a buffer with the STDOUT/STDERR from the command."
    :non-normal-prefix benv/evil-insert-mode-leader-key
    "!" #'benv/shell-command-on-buffer
    "|" #'benv/filter-region-or-buffer-with-shell-command)
+  (:states '(motion normal insert emacs)
+           "M-:" #'benv/eval-expression-from-history)
   :bind
   ("M-!" . benv/shell-command-from-history)
   :config
