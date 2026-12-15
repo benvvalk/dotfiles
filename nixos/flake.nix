@@ -40,6 +40,17 @@
         # makes changes that break the downloader.
         nixpkgs-yt-dlp.url = "github:nixos/nixpkgs/nixos-unstable";
 
+        # Cloudflare Tunnel client.
+        #
+        # Cloudflare advises to upgrade `cloudflared` to 2026.10.2 or
+        # newer due to the recent eMudhra certificate compromise.
+        #
+        # nixpkgs-25.11 uses `cloudflared` version 2025.11.1, and at
+        # the time of writing, nixpkgs:unstable uses `cloudflared`
+        # version 2026.10.1. Hopefully the `cloudflared` version in
+        # nixpgs-unstable will be updated soon.
+        nixpkgs-cloudflared.url = "github:nixos/nixpkgs/nixos-unstable";
+
         # https://github.com/opensteno/plover-flake
         plover-flake.url = "github:openstenoproject/plover-flake";
 
@@ -59,6 +70,7 @@
             nixosConfigurations = {
               desktop = nixpkgs.lib.nixosSystem {
                 inherit system;
+                specialArgs = { inherit inputs; };
                 modules = [ ./hosts/desktop/configuration.nix ];
               };
               laptop = nixpkgs.lib.nixosSystem {

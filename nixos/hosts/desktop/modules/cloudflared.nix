@@ -1,4 +1,10 @@
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
+let
+  pkgs-unstable = import inputs.nixpkgs-cloudflared {
+    system = pkgs.system;
+    config.allowUnfree = pkgs.config.allowUnfree;
+  };
+in
 {
   # Note: This Cloudflare Tunnel configuration relies on manually
   # creating `credentialsFile` and copying it into
@@ -12,6 +18,7 @@
   # Tunnel ID (`bd1f1853-2f5a-4d77-901c-258b0db56659`).
   services.cloudflared = {
     enable = true;
+    package = pkgs-unstable.cloudflared;
     tunnels = {
       "bd1f1853-2f5a-4d77-901c-258b0db56659" = {
         credentialsFile = "/etc/cloudflared/bd1f1853-2f5a-4d77-901c-258b0db56659.json";
