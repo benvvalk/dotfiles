@@ -30,15 +30,20 @@
             gcr # added because of advice here: https://mynixos.com/home-manager/option/services.gpg-agent.pinentry.package
             gdb # GNU debugger
             gh # GitHub CLI tool
+            gimp # GNU Image Manipulation Program
             go # golang compiler and CLI tools
             gnome-terminal # terminal emulator
+            gnumake # GNU Make build utility
+            gron # transform JSON to a line-based format (make it greppable)
             google-chrome # web browser
             gparted # view/edit/format drive partitions
             imagemagick # command-line tools for image processing
             inetutils # for `telnet`
             inkscape # SVG editor
             jq # querying/transforming JSON data
+            kdePackages.kruler # simple pixel ruler
             killall # kill processes by name
+            libreoffice # FOSS alternative to Microsoft Office suite (Word, Excel, etc.)
             marktext # Markdown editor
             nautilus # GNOME file manager
             nodejs-slim # for tree-sitter, for elisp-tred development
@@ -53,6 +58,7 @@
             swappy # screenshot annotation tool
             tree-sitter # tree-sitter CLI, for Elisp-Tred development
             unixtools.netstat # classic Unix networking util
+            unzip
             yq # query tool for JSON and YAML
             inputs.nixpkgs-yt-dlp.legacyPackages.${system}.yt-dlp # YouTube video/audio downloader and streamer (CLI)
             vlc # video player
