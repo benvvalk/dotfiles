@@ -242,7 +242,7 @@
            "C-w L" #'windmove-swap-states-right)
 
   :config
-  (evil-mode 1)
+  ;; (evil-mode 1)
   (setq evil-move-cursor-back nil)
 
   ;; When splitting windows, don't adjust the window sizes to make
@@ -349,6 +349,17 @@
    "C-M-<down>"  'evil-multiedit-match-and-next
    "C-M-<up>"    'evil-multiedit-match-and-prev
    "RET" 		 nil))
+
+;;----------------------------------------
+;; hel-mode (Helix emulation)
+;;----------------------------------------
+
+(use-package hel
+  :config
+  (setopt hel-normal-state-cursor-type 'box)
+  (setopt hel-insert-state-cursor-type 'box)
+  ;; global minor mode
+  (hel-mode))
 
 ;;----------------------------------------
 ;; minibuffer settings
