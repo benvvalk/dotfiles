@@ -44,12 +44,12 @@
 ;;----------------------------------------
 
 (setq
-    backup-directory-alist '(("." . "~/.emacs.d/backups"))
-    backup-by-copying t
-    delete-old-versions t
-    kept-new-versions 50
-    kept-old-versions 5
-    version-control t)
+ backup-directory-alist '(("." . "~/.emacs.d/backups"))
+ backup-by-copying t
+ delete-old-versions t
+ kept-new-versions 50
+ kept-old-versions 5
+ version-control t)
 
 ;; "Auto-revert" means that whenever a file is changed
 ;; outside of emacs, any buffers visiting that file
@@ -163,7 +163,7 @@
 ;; save minibuffer command history between sessions
 (use-package savehist
   :config
-  (setq history-length 5000) ; default is 100, which is not enough!
+  (setq history-length 5000)    ; default is 100, which is not enough!
   (savehist-mode))
 
 ;;----------------------------------------
@@ -215,7 +215,8 @@
   ;; Unbind "," and "SPC" so I can use them as prefix
   ;; keys, without getting "Key sequence starts
   ;; with non-prefix key" error.
-  (:states '(motion normal visual operator)
+  (:states
+   '(motion normal visual operator)
    benv/evil-leader-key nil
    benv/major-mode-leader-key nil)
   ;; Make standard readline/emacs keybinds available
@@ -264,8 +265,8 @@
   ;; Make window movement work across frames, as per:
   ;; https://github.com/doomemacs/doomemacs/issues/2577
   (use-package framemove
-   :config
-   (setq framemove-hook-into-windmove t))
+    :config
+    (setq framemove-hook-into-windmove t))
 
   (evil-select-search-module 'evil-search-module 'evil-search)
 
@@ -343,7 +344,8 @@
   ;; evil-multiedit with a regular expression
   (evil-ex-define-cmd "ie[dit]" 'evil-multiedit-ex-match)
   :general
-  (:states '(normal visual multiedit)
+  (:states
+   '(normal visual multiedit)
    "C-M-<down>"  'evil-multiedit-match-and-next
    "C-M-<up>"    'evil-multiedit-match-and-prev
    "RET" 		 nil))
@@ -380,8 +382,10 @@
   ;; hitting the Escape key in normal mode causes
   ;; me to prematurely exit the minibuffer and lose
   ;; whatever text/command I was writing.
-  (:states '(motion normal emacs)
-   :keymaps '(minibuffer-local-map minibuffer-inactive-mode-map)
+  (:states
+   '(motion normal emacs)
+   :keymaps
+   '(minibuffer-local-map minibuffer-inactive-mode-map)
    "<escape>" nil))
 
 ;;----------------------------------------
@@ -408,9 +412,12 @@
 
 (use-package sudo-edit
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "t s" 'sudo-edit))
 
 ;;----------------------------------------
@@ -533,8 +540,8 @@ and echo it in the minibuffer."
 ;;----------------------------------------
 
 (use-package direnv
-	:config
-	(direnv-mode))
+  :config
+  (direnv-mode))
 
 ;;----------------------------------------
 ;; basic keybindings
@@ -598,9 +605,12 @@ and echo it in the minibuffer."
                       newline-mark))
   (mode-require-final-newline nil)
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "t w" 'whitespace-mode))
 
 ;; Automatically delete trailing whitespace when saving a file, but
@@ -658,8 +668,10 @@ some confusion for a while.")
   (vertico-mode)
 
   :general
-  (:states '(motion insert emacs)
-   :keymaps 'vertico-map
+  (:states
+   '(motion insert emacs)
+   :keymaps
+   'vertico-map
    "M-<" 'vertico-first
    "M->" 'vertico-last
    "C-n" 'vertico-next
@@ -700,9 +712,12 @@ some confusion for a while.")
   :bind
   ("s-b" . consult-buffer)
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "c r" 'consult-ripgrep
    "n g" 'benv/grep-notes
    "m m" 'consult-man
@@ -734,13 +749,18 @@ some confusion for a while.")
   ;; existing text.
   (setq consult-dir-shadow-filenames nil)
   :general
-  (:states '(emacs insert)
-   :keymaps 'minibuffer-local-map
+  (:states
+   '(emacs insert)
+   :keymaps
+   'minibuffer-local-map
    "C-x C-d" #'consult-dir
    "C-x C-j" #'consult-dir-jump-file)
-  (:states '(motion normal emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion normal emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "c d" #'consult-dir))
 
 ;; Package that defines many additional `consult` commands
@@ -770,13 +790,16 @@ some confusion for a while.")
 
   :general
 
-  (:states '(motion insert emacs)
-   "C-," 'embark-act         ;; pick some comfortable binding
-   "C-;" 'embark-dwim        ;; good alternative: M-.
+  (:states
+   '(motion insert emacs)
+   "C-," 'embark-act                 ;; pick some comfortable binding
+   "C-;" 'embark-dwim                ;; good alternative: M-.
    "C-h B" 'embark-bindings) ;; alternative for `describe-bindings'
 
-  (:states '(motion insert emacs)
-   :keymaps 'minibuffer-local-map
+  (:states
+   '(motion insert emacs)
+   :keymaps
+   'minibuffer-local-map
    "M-," 'embark-become)
 
   :init
@@ -1153,12 +1176,17 @@ file."
   ;; so that my evil leader key
   ;; behaves normally in dired
   (:keymaps 'compilation-mode-map "SPC" nil)
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "c c" 'compile)
-  (:states '(motion emacs)
-   :keymaps 'compilation-mode-map
+  (:states
+   '(motion emacs)
+   :keymaps
+   'compilation-mode-map
    "RET" 'compilation-display-error
    "C-RET" 'compile-goto-error)
 
@@ -1221,9 +1249,14 @@ file."
   ;; By default, the "leuven" theme sets each heading level to very
   ;; different colors, resulting in an ugly rainbow effect that I find
   ;; very distracting.
-  (dolist (face '(org-level-1 org-level-2 org-level-3
-                  org-level-4 org-level-5 org-level-6
-                  org-level-7 org-level-8))
+  (dolist (face '(org-level-1
+                  org-level-2
+                  org-level-3
+                  org-level-4
+                  org-level-5
+                  org-level-6
+                  org-level-7
+                  org-level-8))
     (set-face-attribute face nil
                         :height 1.0
                         :foreground "#3C3C3C" :background "#F0F0F0"
@@ -1232,9 +1265,9 @@ file."
   ;; which I find more soothing than the "leuven" theme's default
   ;; red/pink colors.
   (set-face-attribute 'org-todo nil
-                        :background "#F0F0F0" ;"SeaGreen1"
-                        :foreground "SeaGreen4"
-                        :box '(:line-width 1 :color "SeaGreen4"))
+                      :background "#F0F0F0" ;"SeaGreen1"
+                      :foreground "SeaGreen4"
+                      :box '(:line-width 1 :color "SeaGreen4"))
   ;; align body text with parent org heading/bullet
   (setq org-startup-indented t)
   ;; when following links (org-open-at-point), open the
@@ -1294,7 +1327,7 @@ file."
        (format "i_view64.exe /capture=4 /convert='c:\\tmp\\%s'" basename))
       (copy-file windows-tmp-path dest-path)
       (insert (format "[[file:%s]]" dest-path)))
-      (org-redisplay-inline-images))
+    (org-redisplay-inline-images))
 
   (defun benv/org-open-attach-directory ()
     "Open the org-attach directory for the current org heading in
@@ -1321,13 +1354,17 @@ exist, the current window will be split to create it."
    "o a" 'org-agenda-list)
   ('motion
    "C-c c" 'org-capture)
-  ('motion org-mode-map
+  ('motion
+   org-mode-map
    "TAB" 'org-cycle
    "RET" 'org-open-at-point)
-  ('insert org-mode-map
+  ('insert
+   org-mode-map
    "C-c p" 'org-cliplink)
-  ('motion org-mode-map
-   :prefix benv/major-mode-leader-key
+  ('motion
+   org-mode-map
+   :prefix
+   benv/major-mode-leader-key
    "o r" 'org-attach-reveal-in-emacs
    "a ." 'benv/org-open-attach-directory
    "a h" (lambda () (interactive) (benv/org-open-attach-directory-in-dir 'left))
@@ -1429,7 +1466,8 @@ create it by splitting the current window."
      "n ." 'org-roam-find-file
      "r f" 'org-roam-find-file
      "r g" 'benv/grep-notes)
-    (:states '(motion normal insert emacs)
+    (:states
+     '(motion normal insert emacs)
      "s-n" 'org-roam-find-file
      "C-c r i" 'org-roam-insert)
     :config
@@ -1500,8 +1538,10 @@ from ace-link.el."
   (benv/create-ace-link-winum-keybinds)
 
   :general
-  ('motion org-mode-map
-   :prefix benv/major-mode-leader-key
+  ('motion
+   org-mode-map
+   :prefix
+   benv/major-mode-leader-key
    "l" 'ace-link-org))
 
 
@@ -1554,9 +1594,12 @@ window."
       (find-file file)))
 
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "f r h" (lambda () (interactive) (benv/recentf-in-dir 'left))
    "f r j" (lambda () (interactive) (benv/recentf-in-dir 'down))
    "f r k" (lambda () (interactive) (benv/recentf-in-dir 'up))
@@ -1576,12 +1619,16 @@ window."
   ;; Unset default "SPC" binding
   ;; so that my evil leader keys
   ;; behaves normally in dired
-  (:keymaps 'dired-mode-map
-        benv/evil-leader-key nil
-        benv/evil-insert-mode-leader-key nil)
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:keymaps
+   'dired-mode-map
+   benv/evil-leader-key nil
+   benv/evil-insert-mode-leader-key nil)
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "d d" 'dired-jump
    "d /" '(lambda () (interactive) (dired "/"))
    "d e" '(lambda () (interactive) (dired "~/.emacs.d/"))
@@ -1721,7 +1768,7 @@ returns exit status 1, for reasons I don't understand.
     (interactive)
     (with-current-buffer
         dired-narrow-buffer
-        (while (dired-hacks-previous-file))))
+      (while (dired-hacks-previous-file))))
   (defun benv/dired-narrow-goto-last-file ()
     (interactive)
     (with-current-buffer dired-narrow-buffer
@@ -1729,11 +1776,15 @@ returns exit status 1, for reasons I don't understand.
       (while (dired-hacks-next-file))
       (dired-hacks-previous-file)))
   :general
-  (:keymaps 'dired-mode-map
-   :states 'normal
+  (:keymaps
+   'dired-mode-map
+   :states
+   'normal
    "f" 'dired-narrow)
-  (:keymaps 'dired-narrow-map
-   :states '(motion insert emacs)
+  (:keymaps
+   'dired-narrow-map
+   :states
+   '(motion insert emacs)
    "M-<" 'benv/dired-narrow-goto-first-file
    "M->" 'benv/dired-narrow-goto-last-file
    "C-n" 'dired-narrow-next-file
@@ -1749,11 +1800,12 @@ returns exit status 1, for reasons I don't understand.
   ;; https://github.com/fniessen/emacs-leuven-theme/issues/64
   (setq dired-subtree-use-backgrounds nil)
   :general
-  (:keymaps 'dired-mode-map
-   :states 'normal
+  (:keymaps
+   'dired-mode-map
+   :states
+   'normal
    "TAB" 'dired-subtree-toggle
-   ; Note: "<backtab>" represents Shift+Tab.
-   "<backtab>" 'dired-subtree-remove
+   "<backtab>" 'dired-subtree-remove  ; Note: "<backtab>" represents Shift+Tab.
    "<C-tab>" 'dired-subtree-cycle))
 
 (use-package find-dired
@@ -1767,9 +1819,12 @@ returns exit status 1, for reasons I don't understand.
   :config
   (global-hl-line-mode +1)
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "t h" 'global-hl-line-mode))
 
 ;;----------------------------------------
@@ -1784,13 +1839,15 @@ returns exit status 1, for reasons I don't understand.
 
 (use-package magit-section
   :general
-  (:keymaps 'magit-section-mode-map
-   :states '(motion insert emacs)
-           ;; Make sure that evil doesn't interfere with using
-           ;; TAB key to toggle sections in `magit-section-mode'.
-           ;; While developing my `difftool.el', I observed that
-           ;; tab was being mapped to `evil-jump-forward'.
-           "TAB" #'magit-section-toggle))
+  (:keymaps
+   'magit-section-mode-map
+   :states
+   '(motion insert emacs)
+   ;; Make sure that evil doesn't interfere with using
+   ;; TAB key to toggle sections in `magit-section-mode'.
+   ;; While developing my `difftool.el', I observed that
+   ;; tab was being mapped to `evil-jump-forward'.
+   "TAB" #'magit-section-toggle))
 
 (use-package magit
 
@@ -1798,37 +1855,42 @@ returns exit status 1, for reasons I don't understand.
   (magit-copy-revision-abbreviated t)
 
   :general
-    ;; Unset any bindings for my evil leader
-    ;; key (currently "SPC") in magit, so that
-    ;; my evil leader key behaves normally
-    ;; in magit windows.
-    (:keymaps '(magit-status-mode-map
-                magit-log-mode-map
-                magit-diff-mode-map
-                magit-refs-mode-map)
-                "SPC" nil)
-    (:states '(motion insert emacs)
-     :prefix benv/evil-leader-key
-     :non-normal-prefix benv/evil-insert-mode-leader-key
-     "g s" 'magit-status
-     "g l" 'benv/magit-log-head
-     "g L" 'magit-log-all)
-    (:states '(motion insert emacs)
-     "s-m" 'magit-status)
+  ;; Unset any bindings for my evil leader
+  ;; key (currently "SPC") in magit, so that
+  ;; my evil leader key behaves normally
+  ;; in magit windows.
+  (:keymaps
+   '(magit-status-mode-map
+     magit-log-mode-map
+     magit-diff-mode-map
+     magit-refs-mode-map)
+   "SPC" nil)
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
+   "g s" 'magit-status
+   "g l" 'benv/magit-log-head
+   "g L" 'magit-log-all)
+  (:states
+   '(motion insert emacs)
+   "s-m" 'magit-status)
   :config
-    (defun benv/magit-log-head ()
-      (interactive)
-      (magit-log-head))
-    ;; display magit status buffer in currently
-    ;; selected window (not the "other" window)
-    (setq magit-display-buffer-function
-          'magit-display-buffer-same-window-except-diff-v1)
-    (setq magit-log-margin '(nil "%b-%d-%y" magit-log-margin-width t 18))
-    (setq magit-diff-refine-hunk t)
-    ;; hide windows line endings ("^M") in magit status buffer
-    (add-hook 'magit-status-mode-hook 'remove-dos-eol)
-    (add-hook 'magit-diff-mode-hook 'remove-dos-eol)
-    (use-package orgit))
+  (defun benv/magit-log-head ()
+    (interactive)
+    (magit-log-head))
+  ;; display magit status buffer in currently
+  ;; selected window (not the "other" window)
+  (setq magit-display-buffer-function
+        'magit-display-buffer-same-window-except-diff-v1)
+  (setq magit-log-margin '(nil "%b-%d-%y" magit-log-margin-width t 18))
+  (setq magit-diff-refine-hunk t)
+  ;; hide windows line endings ("^M") in magit status buffer
+  (add-hook 'magit-status-mode-hook 'remove-dos-eol)
+  (add-hook 'magit-diff-mode-hook 'remove-dos-eol)
+  (use-package orgit))
 
 (use-package forge
   :after magit)
@@ -1885,28 +1947,28 @@ returns exit status 1, for reasons I don't understand.
 Determine the correct Unity executable for the project by using `unity-which`."
     (interactive)
     (let ((default-directory (completing-read
-                               "project: "
-                               projectile-known-projects))
+                              "project: "
+                              projectile-known-projects))
           (process-connection-type nil))
       (async-shell-command
-        (format "\"$(unity-which)\" -logFile - -projectPath \"$(syspath %s)\""
-                default-directory))))
+       (format "\"$(unity-which)\" -logFile - -projectPath \"$(syspath %s)\""
+               default-directory))))
 
   (projectile-mode 1)
   :general
   (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
-   "p d" 'benv/projectile-dired
-   "p p" 'projectile-switch-project
-   "p r" 'benv/projectile-ripgrep
-   "p f" 'projectile-find-file
-   "p u" 'benv/projectile-unity
-   "p g s" 'benv/projectile-magit-status
-   "p g l" 'benv/projectile-magit-log-current
-   "p g L" 'benv/projectile-magit-log-all)
+           :prefix benv/evil-leader-key
+           :non-normal-prefix benv/evil-insert-mode-leader-key
+           "p d" 'benv/projectile-dired
+           "p p" 'projectile-switch-project
+           "p r" 'benv/projectile-ripgrep
+           "p f" 'projectile-find-file
+           "p u" 'benv/projectile-unity
+           "p g s" 'benv/projectile-magit-status
+           "p g l" 'benv/projectile-magit-log-current
+           "p g L" 'benv/projectile-magit-log-all)
   (:states '(motion insert emacs)
-   "s-M" 'benv/projectile-magit-status))
+           "s-M" 'benv/projectile-magit-status))
 
 ;;----------------------------------------
 ;; winner
@@ -2022,9 +2084,12 @@ will change the focus to the target window."
   (winum-mode)
 
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "0" 'winum-select-window-0
    "1" 'winum-select-window-1
    "2" 'winum-select-window-2
@@ -2076,16 +2141,16 @@ will change the focus to the target window."
 ;;----------------------------------------
 
 (use-package dape
-	:config
-    (add-to-list 'dape-configs
-                 `(debugpy-remote-attach
-                   modes (python-mode python-ts-mode)
-                   host (lambda () (read-string "Host: " "localhost"))
-                   port (lambda () (read-number "Port: "))
-                   :request "attach"
-                   :type "python"
-                   :justMyCode nil
-                   :showReturnValue t)))
+  :config
+  (add-to-list 'dape-configs
+               `(debugpy-remote-attach
+                 modes (python-mode python-ts-mode)
+                 host (lambda () (read-string "Host: " "localhost"))
+                 port (lambda () (read-number "Port: "))
+                 :request "attach"
+                 :type "python"
+                 :justMyCode nil
+                 :showReturnValue t)))
 
 ;;----------------------------------------
 ;; dtrt: automatically detect indentation settings from source file
@@ -2234,7 +2299,8 @@ will change the focus to the target window."
     :stream t
     :key (lambda () (auth-source-pass-get 'secret "console.anthropic.com/awesomesaucelabs@gmail.com/api-key")))
   :general
-  (:states '(motion normal insert emacs)
+  (:states
+   '(motion normal insert emacs)
    "M-g" #'gptel-menu))
 
 (use-package gptel-agent)
@@ -2273,8 +2339,8 @@ will change the focus to the target window."
 
   ;; Configure authentication for Claude Code.
   (setq agent-shell-anthropic-authentication
-      (agent-shell-anthropic-make-authentication
-       :api-key (lambda () (auth-source-pass-get 'secret "console.anthropic.com/awesomesaucelabs@gmail.com/api-key")))))
+        (agent-shell-anthropic-make-authentication
+         :api-key (lambda () (auth-source-pass-get 'secret "console.anthropic.com/awesomesaucelabs@gmail.com/api-key")))))
 
 ;;----------------------------------------
 ;; Claude Code integration
@@ -2334,9 +2400,12 @@ will change the focus to the target window."
 
 (use-package calfw-org
   :general
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "o c" 'cfw:open-org-calendar))
 
 ;;----------------------------------------
@@ -2346,16 +2415,19 @@ will change the focus to the target window."
 (use-package elfeed
   :commands (elfeed)
   :general
-  ('motion elfeed-search-mode-map
+  ('motion
+   elfeed-search-mode-map
    "RET" 'elfeed-search-show-entry
    "C-l" 'elfeed-search-update--force
    "b" 'elfeed-search-browse-url
    "G" 'elfeed-search-fetch)
-  ('normal elfeed-search-mode-map
+  ('normal
+   elfeed-search-mode-map
    "q" 'elfeed-search-quit-window
    "r" 'elfeed-search-untag-all-unread
    "u" 'elfeed-search-tag-all-unread)
-  ('normal elfeed-show-mode-map
+  ('normal
+   elfeed-show-mode-map
    "q" 'elfeed-kill-buffer)
   :config
   (setq elfeed-feeds
@@ -2383,8 +2455,9 @@ will change the focus to the target window."
 (use-package shell
   :general
   ;; make C-d do PageDown (like vim) instead of delete character
-  ('normal shell-mode-map
-    "C-d" 'evil-scroll-down)
+  ('normal
+   shell-mode-map
+   "C-d" 'evil-scroll-down)
   :config
   ;; Open shell-mode in the currently selected window.
   ;; (By default emacs uses `pop-to-buffer` to select
@@ -2540,21 +2613,27 @@ display a buffer with the STDOUT/STDERR from the command."
   (setenv "PAGER" "cat")
 
   :general
-  (:keymaps 'minibuffer-local-shell-command-map
-   :states '(motion insert emacs)
+  (:keymaps
+   'minibuffer-local-shell-command-map
+   :states
+   '(motion insert emacs)
    "C-a" 'move-beginning-of-line
    "C-e" 'move-end-of-line
    "C-k" 'kill-line
    "C-n" 'next-history-element
    "C-p" 'previous-history-element
    "C-r" 'benv/shell-command-history)
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "!" #'benv/shell-command-on-buffer
    "|" #'benv/filter-region-or-buffer-with-shell-command)
-  (:states '(motion normal insert emacs)
-           "M-:" #'benv/eval-expression-from-history)
+  (:states
+   '(motion normal insert emacs)
+   "M-:" #'benv/eval-expression-from-history)
   :bind
   ("M-!" . benv/shell-command-from-history)
   :config
@@ -2680,7 +2759,7 @@ recency."
                                      (cons '("\\*shelldon:" (display-buffer-no-window) (allow-no-window . t))
                                            display-buffer-alist)
                                    (cons '("\\*shelldon:" display-buffer-same-window)
-                                           display-buffer-alist))))
+                                         display-buffer-alist))))
       ;; Call shelldon interactively, then insert the selected command
       (minibuffer-with-setup-hook
           (lambda ()
@@ -2742,14 +2821,14 @@ was slow to shutdown."
   (defun benv/shelldon-buffer-in-neighbor-window (dir)
     (interactive)
     (when-let ((buffer (cdr (assoc (completing-read shelldon-prompt-str shelldon--hist) shelldon--hist))))
-		(benv/with-neighbor-window dir (switch-to-buffer buffer))))
+	  (benv/with-neighbor-window dir (switch-to-buffer buffer))))
 
   ;; Note: This function is a modified version of
   ;; `shelldon-output-history` from `shelldon.el`.
   (defun benv/shelldon-buffer-in-neighbor-window-and-focus (dir)
     (interactive)
     (when-let ((buffer (cdr (assoc (completing-read shelldon-prompt-str shelldon--hist) shelldon--hist))))
-		(benv/in-neighbor-window dir (switch-to-buffer buffer))))
+	  (benv/in-neighbor-window dir (switch-to-buffer buffer))))
 
   ;; Create keybinds to run commands in specific windows,
   ;; as identified by winum.
@@ -2761,9 +2840,12 @@ was slow to shutdown."
 
   :general
 
-  (:states '(motion insert emacs)
-   :prefix benv/evil-leader-key
-   :non-normal-prefix benv/evil-insert-mode-leader-key
+  (:states
+   '(motion insert emacs)
+   :prefix
+   benv/evil-leader-key
+   :non-normal-prefix
+   benv/evil-insert-mode-leader-key
    "b p" 'benv/print-buffer-process-state
    "t p" 'benv/toggle-pty-for-shell-commands
    "' h" (lambda () (interactive) (benv/evil-goto-mark-in-dir 'left))
@@ -2792,7 +2874,8 @@ was slow to shutdown."
    "x h J" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'down))
    "x h K" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'up))
    "x h L" (lambda () (interactive) (benv/shelldon-buffer-in-neighbor-window-and-focus 'right)))
-  (:states '(motion normal insert emacs)
+  (:states
+   '(motion normal insert emacs)
    "s-r" #'benv/shelldon-from-history
    "s-R" #'benv/shelldon-from-history-no-output
    "s-x" #'shelldon)
@@ -2909,7 +2992,7 @@ the messages for the relevant output."
   (defun benv/hs-toggle-hiding ()
     "Wrapper around `hs-toggle-hiding' to prevent cursor movement."
     (interactive)
-                (save-excursion
+    (save-excursion
       (hs-toggle-hiding)))
 
   :hook (emacs-lisp-mode . hs-org/minor-mode)
@@ -3008,11 +3091,15 @@ the messages for the relevant output."
 (use-package mu4e
   :load-path "~/share/emacs/site-lisp/mu4e"
   :general
-  ('motion mu4e-view-mode-map
-   :prefix benv/major-mode-leader-key
+  ('motion
+   mu4e-view-mode-map
+   :prefix
+   benv/major-mode-leader-key
    "a" 'mu4e-view-mime-part-action)
-  (:states '(motion normal emacs)
-   :keymaps '(mu4e-main-mode-map mu4e-view-mode-map mu4e-headers-mode-map)
+  (:states
+   '(motion normal emacs)
+   :keymaps
+   '(mu4e-main-mode-map mu4e-view-mode-map mu4e-headers-mode-map)
    ";" 'benv/mu4e-switch-context)
   :commands (mu4e)
   :config
@@ -3109,16 +3196,14 @@ the messages for the relevant output."
                     (mu4e-drafts-folder . "/Drafts")
                     (mu4e-sent-folder . "/Sent")
                     (mu4e-trash-folder . "/Trash")
-                    (mu4e-maildir-shortcuts .
-                          ((:maildir "/INBOX"  :key ?i)
-                           (:maildir "/Sent"   :key ?s)
-                           (:maildir "/Trash"  :key ?t)
-                           (:maildir "/Drafts" :key ?d)))
+                    (mu4e-maildir-shortcuts . ((:maildir "/INBOX"  :key ?i)
+                                               (:maildir "/Sent"   :key ?s)
+                                               (:maildir "/Trash"  :key ?t)
+                                               (:maildir "/Drafts" :key ?d)))
 
-                    (mu4e-bookmarks .
-                          ((:name  "Inbox (last 7 days)"
-                                   :query "maildir:/INBOX date:1w.."
-                                   :key ?i)))
+                    (mu4e-bookmarks . ((:name  "Inbox (last 7 days)"
+                                               :query "maildir:/INBOX date:1w.."
+                                               :key ?i)))
 
                     ;; Note: I override the default mu database location here
                     ;; ("~/.mu") because I have multiple email accounts with separate
@@ -3147,16 +3232,14 @@ the messages for the relevant output."
                     (mu4e-drafts-folder . "/[Gmail]/Drafts")
                     (mu4e-sent-folder . "/[Gmail]/Sent Mail")
                     (mu4e-trash-folder . "/[Gmail]/Trash")
-                    (mu4e-maildir-shortcuts .
-                          ((:maildir "/INBOX"      :key ?i)
-                           (:maildir "/[Gmail]/Sent Mail"  :key ?s)
-                           (:maildir "/[Gmail]/Trash"      :key ?t)
-                           (:maildir "/[Gmail]/Drafts"     :key ?d)))
+                    (mu4e-maildir-shortcuts . ((:maildir "/INBOX"      :key ?i)
+                                               (:maildir "/[Gmail]/Sent Mail"  :key ?s)
+                                               (:maildir "/[Gmail]/Trash"      :key ?t)
+                                               (:maildir "/[Gmail]/Drafts"     :key ?d)))
 
-                    (mu4e-bookmarks .
-                          ((:name  "Inbox (last 7 days)"
-                                   :query "maildir:/INBOX date:1w.."
-                                   :key ?i)))
+                    (mu4e-bookmarks . ((:name  "Inbox (last 7 days)"
+                                               :query "maildir:/INBOX date:1w.."
+                                               :key ?i)))
 
                     ;; Note: I override the default mu database location here
                     ;; ("~/.mu") because I have multiple email accounts with separate
@@ -3185,16 +3268,14 @@ the messages for the relevant output."
                     (mu4e-drafts-folder . "/[Gmail]/Drafts")
                     (mu4e-sent-folder . "/[Gmail]/Sent Mail")
                     (mu4e-trash-folder . "/[Gmail]/Trash")
-                    (mu4e-maildir-shortcuts .
-                          ((:maildir "/INBOX"      :key ?i)
-                           (:maildir "/[Gmail]/Sent Mail"  :key ?s)
-                           (:maildir "/[Gmail]/Trash"      :key ?t)
-                           (:maildir "/[Gmail]/Drafts"     :key ?d)))
+                    (mu4e-maildir-shortcuts . ((:maildir "/INBOX"      :key ?i)
+                                               (:maildir "/[Gmail]/Sent Mail"  :key ?s)
+                                               (:maildir "/[Gmail]/Trash"      :key ?t)
+                                               (:maildir "/[Gmail]/Drafts"     :key ?d)))
 
-                    (mu4e-bookmarks .
-                          ((:name  "Inbox (last 7 days)"
-                                   :query "maildir:/INBOX date:1w.."
-                                   :key ?i)))
+                    (mu4e-bookmarks . ((:name  "Inbox (last 7 days)"
+                                               :query "maildir:/INBOX date:1w.."
+                                               :key ?i)))
 
                     ;; Note: I override the default mu database location here
                     ;; ("~/.mu") because I have multiple email accounts with separate
@@ -3492,11 +3573,11 @@ need to explicitly tell it the location of the Unix socket file."
     (let* ((user (or (getenv "USER") (user-login-name)))
            ;; Get the socket directory from psql
            (socket-dir-output (shell-command-to-string
-                              (format "psql -t -A -c 'SHOW unix_socket_directories;' 'postgresql:///%s' 2>/dev/null || echo '/var/run/postgresql'" dbname)))
+                               (format "psql -t -A -c 'SHOW unix_socket_directories;' 'postgresql:///%s' 2>/dev/null || echo '/var/run/postgresql'" dbname)))
            (socket-dir (string-trim socket-dir-output))
            ;; Get the port from psql
            (port-output (shell-command-to-string
-                        (format "psql -t -A -c 'SHOW port;' 'postgresql:///%s' 2>/dev/null || echo '5432'" dbname)))
+                         (format "psql -t -A -c 'SHOW port;' 'postgresql:///%s' 2>/dev/null || echo '5432'" dbname)))
            (port (string-trim port-output))
            ;; Construct the full socket path
            (socket-path (format "%s/.s.PGSQL.%s" socket-dir port))
