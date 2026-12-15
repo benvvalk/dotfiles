@@ -68,6 +68,17 @@
                 mv --backup=numbered "$@" ~/trash
                 '';
             })
+
+            (writeShellApplication {
+                name = "backup";
+                text = ''
+                #!/usr/bin/env bash
+                set -eu -o pipefail
+
+                mkdir -p ~/backup
+                cp --recursive --backup=numbered "$@" ~/backup
+                '';
+            })
         ];
         # Extra directories to add to PATH.
         sessionPath = [ "$HOME/bin" ];
