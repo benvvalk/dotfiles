@@ -2258,6 +2258,11 @@ will change the focus to the target window."
   ;; ASCII art.
   (setq agent-shell-show-welcome-message nil)
 
+  ;; The `claude-code-acp` script was renamed to `claude-agent-acp`
+  ;; to comply with Anthropic's "branding guidelines".
+  ;; See: https://github.com/xenodium/agent-shell/issues/305
+  (setq agent-shell-anthropic-claude-command '("claude-agent-acp"))
+
   ;; Don't show AI company logos in the completion list, when starting
   ;; a new agent shell with `M-x agent-shell'. The logo seem to cause
   ;; lag on my Framework laptop.

@@ -17,7 +17,7 @@
             alsa-utils # for `alsamixer`
             argc # command-line arguments parsing tool for bash
             claude-code # terminal-based LLM agent
-            claude-code-acp # needed for using Claude Code with `agent-shell` in emacs
+            claude-agent-acp # needed for using Claude Code with `agent-shell` in emacs
             inputs.nixpkgs-demucs-rs.legacyPackages.${system}.demucs-rs # stem splitter (split MP3 into separate tracks per instrument)
             direnv # for emacs-direnv
             doctl # DigitalOcean CLI
