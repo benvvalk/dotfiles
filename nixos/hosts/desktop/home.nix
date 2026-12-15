@@ -3,6 +3,7 @@
     imports = [ ../../common/home.nix ];
 
     home.packages = with pkgs; [
+      audacity # audio editor
       gosmee # smee.io client for local webhook testing
       jwt-cli # JSON web token (generate app tokens for GitHub REST API)
       kdePackages.kdenlive # video editor
