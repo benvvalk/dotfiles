@@ -20,7 +20,7 @@
             claude-agent-acp # needed for using Claude Code with `agent-shell` in emacs
             inputs.nixpkgs-demucs-rs.legacyPackages.${system}.demucs-rs # stem splitter (split MP3 into separate tracks per instrument)
             direnv # for emacs-direnv
-            doctl # DigitalOcean CLI
+            inputs.nixpkgs-unstable.legacyPackages.${system}.doctl # DigitalOcean CLI
             evince # PDF viewer
             inputs.nixpkgs-emacs.legacyPackages.${system}.emacs # emacs-29.4
             filezilla # graphical FTP client

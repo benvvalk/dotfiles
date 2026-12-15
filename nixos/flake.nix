@@ -7,6 +7,7 @@
    
     inputs = {
         nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+        nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
 
         # Tutorial: https://www.youtube.com/watch?v=GaM_paeX7TI
         firefox-addons = {
