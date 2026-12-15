@@ -242,7 +242,7 @@
            "C-w L" #'windmove-swap-states-right)
 
   :config
-  (evil-mode 1)
+  ;; (evil-mode 1)
   (setq evil-move-cursor-back nil)
 
   ;; When splitting windows, don't adjust the window sizes to make
@@ -349,6 +349,21 @@
    "C-M-<down>"  'evil-multiedit-match-and-next
    "C-M-<up>"    'evil-multiedit-match-and-prev
    "RET" 		 nil))
+
+;;----------------------------------------
+;; hel-mode (Helix emulation)
+;;----------------------------------------
+
+(use-package hel
+  :config
+  (setopt hel-normal-state-cursor-type 'box)
+  (setopt hel-insert-state-cursor-type 'box)
+  ;; Make Elisp files open in normal mode.
+  ;; I don't know why, but hel-mode's default state for Elisp files is 'emacs
+  ;; mode.
+  (hel-set-initial-state 'emacs-lisp-mode 'normal)
+  ;; global minor mode
+  (hel-mode))
 
 ;;----------------------------------------
 ;; minibuffer settings
