@@ -6,7 +6,7 @@
     description = "Ben's system configuration";
    
     inputs = {
-        nixpkgs.url = "github:nixos/nixpkgs/nixos-25.11";
+        nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
 
         # Tutorial: https://www.youtube.com/watch?v=GaM_paeX7TI
         firefox-addons = {
@@ -45,7 +45,7 @@
         # The video I followed for initial setup of `home-manager`:
         # https://www.youtube.com/watch?v=FcC2dzecovw
         home-manager = {
-            url = "github:nix-community/home-manager/release-25.11";
+            url = "github:nix-community/home-manager/release-26.05";
             inputs.nixpkgs.follows = "nixpkgs";
         };
     };
