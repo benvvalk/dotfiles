@@ -3512,7 +3512,7 @@ for QUERY."
         ;;
         ;; Note: Fullscreening an automatically puts it into
         ;; "char mode".
-        '(([?\s-r] . exwm-reset)))
+        '(([?\C-\S-\s-r] . exwm-reset)))
 
   (defun exwm-rename-buffer ()
     (interactive)
