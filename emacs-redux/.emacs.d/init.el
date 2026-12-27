@@ -3448,6 +3448,10 @@ for QUERY."
           ?\M-! ;; `shell-command`
           ?\M-& ;; `async-shell-command`
           ?\M-: ;; `eval-expression`
+          ?\M-H ;; `benv/shrink-window-horizontally`
+          ?\M-J ;; `benv/enlarge-window`
+          ?\M-K ;; `benv/shrink-window`
+          ?\M-L ;; `benv/enlarge-window-horizontally`
           ?\M-q ;; quit-window
           ?\M-x ;; `execute-extended-command`
           ?\s-c ;; `claude-code-command-map`
