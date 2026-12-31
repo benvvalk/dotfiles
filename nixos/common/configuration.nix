@@ -19,10 +19,7 @@
       keyboards.main.config = ''
         (defcfg
           input  (device-file "${config.kmonad.device}")
-          output (uinput-sink
-                      "My KMonad output"
-                      "sleep 1 && xset r rate 250 90"
-                      )
+          output (uinput-sink "My KMonad output")
           fallthrough true
           allow-cmd false
           implicit-around around
@@ -78,7 +75,7 @@
       # `sessionCommands` does.
       sessionCommands = ''
          # keyboard repeat delay/rate
-         xset r rate 250 90
+         ${pkgs.xset}/bin/xset r rate 250 90
 
          # tells my `init.el` to enable EXWM
          export EXWM=1
