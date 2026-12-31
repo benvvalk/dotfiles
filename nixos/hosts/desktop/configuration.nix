@@ -159,6 +159,7 @@
      coreutils-full # for additional programs like `sponge`
      git
      home-manager
+     redshift
      stow
      vim
   ];
