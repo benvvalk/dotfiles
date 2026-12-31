@@ -61,7 +61,7 @@
   services.xserver.desktopManager.gnome.enable = true;
 
   # Note: `kmonad.device` is defined in `../../common/configuration.nix`
-  kmonad.device = "/dev/input/by-id/usb-Dell_Dell_USB_Keyboard-event-kbd";
+  kmonad.device = "/dev/input/by-id/usb-NuPhy_Air75_V3_NuPhy_Keybord_0720-if01-event-kbd";
 
   # Basic postgres config for local development/testing of
   # `sponsoredissues.org`.
